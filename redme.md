@@ -52,3 +52,52 @@ See [`problem1.js`](./problem1.js) for the implementation.
 
 - **Time:** O(n), where n is the length of the sentence.
 - **Space:** O(n) for the array of words and the resulting string.
+
+---
+
+# Problem: Count Even and Odd Numbers
+
+## Question
+
+Given an array of integers, return an object containing the count of even and odd numbers.
+
+## Examples
+
+### Example 1
+
+**Input:** `numbers = [1,2,3,4,5]`
+
+**Output:** `{"even":2,"odd":3}`
+
+### Example 2
+
+**Input:** `numbers = [10,20,30]`
+
+**Output:** `{"even":3,"odd":0}`
+
+## Constraints
+
+- The input array `numbers` will contain only integers.
+- The length of the `numbers` array will be between 0 and 1000.
+
+## Topics
+
+- array
+- counting
+- easy
+
+## Solution
+
+See [`problem2.js`](./problem2.js) for the implementation.
+
+### Approach
+
+1. Create a `counts` object with `even` and `odd` initialized to `0`.
+2. Loop through each number in the array.
+3. If `number % 2 === 0`, increment `even`; otherwise increment `odd`.
+4. Return the `counts` object. An empty array naturally returns `{ even: 0, odd: 0 }`.
+
+### Complexity
+
+- **Time:** O(n), where n is the length of the array.
+- **Space:** O(1), since only a fixed-size result object is used.
