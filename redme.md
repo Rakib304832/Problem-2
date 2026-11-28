@@ -101,3 +101,56 @@ See [`problem2.js`](./problem2.js) for the implementation.
 
 - **Time:** O(n), where n is the length of the array.
 - **Space:** O(1), since only a fixed-size result object is used.
+
+---
+
+# Problem: Find First Unique Character
+
+## Question
+
+Given a string, find the first character that appears only once in the string. If no such character exists, return -1.
+
+## Examples
+
+### Example 1
+
+**Input:** `s = "aabbcdeff"`
+
+**Output:** `"c"`
+
+### Example 2
+
+**Input:** `s = "aabb"`
+
+**Output:** `-1`
+
+## Constraints
+
+- The input string `s` will consist of lowercase English letters.
+- `s` length will be between 0 and 1000.
+
+## Topics
+
+- String
+- Hash Map
+- Frequency Counter
+
+## Hints
+
+1. Consider using a frequency map (like a JavaScript object or `Map`) to store character counts.
+2. You might need to iterate through the string twice: once to count frequencies, and once to find the first character with a count of 1.
+
+## Solution
+
+See [`problem3.js`](./problem3.js) for the implementation.
+
+### Approach
+
+1. Build a frequency `Map` with a single pass over the string, incrementing the count for each character.
+2. Make a second pass over the string in its original order and return the first character whose count is `1`.
+3. If the loop finishes without finding a unique character (or the string is empty), return `-1`.
+
+### Complexity
+
+- **Time:** O(n), where n is the length of the string (two linear passes).
+- **Space:** O(k), where k is the number of distinct characters in the string (at most 26 for lowercase English letters).
