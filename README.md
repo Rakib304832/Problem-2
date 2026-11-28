@@ -144,3 +144,44 @@ Return the element at index 1, which is the second largest unique number.
 Complexity
 Time: O(n + k log k), where n is the array length and k is the number of unique values (due to sorting).
 Space: O(k) for the set and the array of unique values.
+Problem: Find Longest Word
+Question
+Write a function findLongestWord that takes a string (a sentence) and returns the longest word in it.
+
+A word is defined as a sequence of one or more letters (a-z, A-Z) or numbers (0-9). Punctuation and spaces should not be considered part of a word.
+
+If there are multiple words with the same maximum length, return the first one encountered in the sentence.
+
+Examples
+Example 1
+Input: sentence = "The quick brown fox jumped over the lazy dog"
+
+Output: "jumped"
+
+Example 2
+Input: sentence = "Hello world, how are you today?"
+
+Output: "Hello"
+
+Constraints
+The input sentence will be a string.
+The length of the string will not exceed 10,000 characters.
+Topics
+string
+array
+regex
+loops
+Hints
+Consider how to extract 'words' from the sentence, ignoring punctuation and spaces. Regular expressions can be very helpful here.
+Remember to handle edge cases like an empty string or a string with no valid words.
+Pay close attention to the tie-breaking rule: if multiple words have the same length, return the first one encountered.
+Solution
+See problem5.js for the implementation.
+
+Approach
+Use sentence.match(/[a-zA-Z0-9]+/g) to extract only sequences of letters and digits, ignoring punctuation and whitespace.
+If match returns null (empty string or no valid words), return an empty string.
+Track the longest word while iterating through the matches; update only when word.length > longest.length so ties keep the first word.
+Complexity
+Time: O(n), where n is the length of the sentence.
+Space: O(n) for the array of matched words.
